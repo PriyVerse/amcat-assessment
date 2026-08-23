@@ -6,7 +6,7 @@ export const defaultAssessment = {
       "id": "sec_verbal",
       "name": "Verbal Ability",
       "order": 1,
-      "durationSeconds": 600,
+      "durationSeconds": 1200,
       "questions": [
         {
           "id": "q_1",
@@ -333,7 +333,7 @@ export const defaultAssessment = {
       "id": "sec_aptitude",
       "name": "Quantitative & Logical Aptitude",
       "order": 2,
-      "durationSeconds": 600,
+      "durationSeconds": 1800,
       "questions": [
         {
           "id": "q_16",
@@ -776,7 +776,7 @@ export const defaultAssessment = {
       "id": "sec_technical",
       "name": "Technical Knowledge",
       "order": 3,
-      "durationSeconds": 600,
+      "durationSeconds": 1400,
       "questions": [
         {
           "id": "q_40",
@@ -1197,7 +1197,7 @@ export const defaultAssessment = {
       "id": "sec_coding",
       "name": "Automata Coding",
       "order": 4,
-      "durationSeconds": 1200,
+      "durationSeconds": 1500,
       "questions": [
         {
           "id": "q_61",
