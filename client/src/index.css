@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Times New Roman", serif;
+  --font-mono: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+
+  --color-page: #f4f5f7;
+  --color-header: #f2f3f5;
+  --color-ink: #333333;
+  --color-muted: #777777;
+  --color-hairline: #e1e3e6;
+  --color-instruction: #1b6d7c;
+  --color-selected: #cfe8f6;
+  --color-login-btn: #2eb5d8;
+  --color-login-btn-hover: #249fc0;
+  --color-brand-green: #8cc63f;
+  --color-submit: #6faf3a;
+  --color-submit-hover: #5f9a30;
+  --color-palette: #5aa12e;
+  --color-palette-current: #3d6e20;
+  --color-timer-bg: #e8eaed;
+  --color-overlay-teal: #1a6a7c;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-page);
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.login-backdrop {
+  background:
+    linear-gradient(180deg, rgba(18, 92, 110, 0.52) 0%, rgba(12, 64, 82, 0.62) 100%),
+    repeating-linear-gradient(
+      90deg,
+      #4aa3b8 0px,
+      #4aa3b8 18px,
+      #3b8ea3 18px,
+      #3b8ea3 36px
+    ),
+    linear-gradient(165deg, #7ec8d6 0%, #2a7a90 42%, #0e4454 100%);
+  background-size: auto, 120px 100%, auto;
+}
+
+.login-skyline {
+  background-image:
+    linear-gradient(180deg, transparent 0%, rgba(10, 40, 52, 0.25) 100%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 28px,
+      rgba(255, 255, 255, 0.04) 28px 30px
+    );
+}
