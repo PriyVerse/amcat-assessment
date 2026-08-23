@@ -448,25 +448,22 @@ export default function AssessmentPage() {
             time={formatTimer(remainingSeconds)}
             utilities={currentQuestion?.utilities || ["fullscreen", "help"]}
           />
-          {/* Section Navigation Tabs */}
-          <div className="flex items-center border-b border-hairline bg-[#f8f9fa] px-4 text-xs font-semibold">
-            {assessment.sections.map((sec, idx) => {
-              const active = idx === currentSectionIndex;
-              return (
-                <button
-                  key={sec.id}
-                  type="button"
-                  onClick={() => handleSelectSection(idx)}
-                  className={`border-b-2 px-4 py-2 transition-colors ${
-                    active
-                      ? "border-[#005a9c] text-[#005a9c] font-bold"
-                      : "border-transparent text-gray-600 hover:text-gray-900"
-                  }`}
-                >
+          <div className="flex items-center border-b border-hairline bg-[#f8f9fa] px-4 py-2">
+            <label className="sr-only" htmlFor="section-select">
+              Assessment section
+            </label>
+            <select
+              id="section-select"
+              value={currentSectionIndex}
+              onChange={(event) => handleSelectSection(Number(event.target.value))}
+              className="max-w-full cursor-pointer rounded-md border border-[#cbd5e1] bg-white px-3 py-2 text-xs font-semibold text-[#334155] shadow-sm outline-none transition focus:border-[#005a9c] focus:ring-2 focus:ring-[#005a9c]/20"
+            >
+              {assessment.sections.map((sec, idx) => (
+                <option key={sec.id} value={idx}>
                   {sec.name}
-                </button>
-              );
-            })}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
       }
@@ -498,13 +495,28 @@ export default function AssessmentPage() {
           </div>
         ) : currentQuestion.type === "verbal" ? (
           <div className="flex min-h-0 flex-1">
-            <article className="w-[32%] min-w-60 overflow-y-auto border-r border-hairline bg-white px-6 py-6">
-              <p className="font-serif text-[14.5px] leading-7 text-ink">
-                {currentQuestion.passage}
-              </p>
-            </article>
-            <div className="flex min-w-0 flex-1 flex-col">
-              <div className="flex-1 overflow-y-auto px-7 py-6">
+            <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+              <div
+                className={`flex-1 px-5 py-6 sm:px-8 ${
+                  currentQuestion.passage
+                    ? "lg:flex lg:gap-8 lg:overflow-hidden"
+                    : "flex justify-center"
+                }`}
+              >
+                {currentQuestion.passage ? (
+                  <article className="min-h-0 flex-1 overflow-y-auto border-b border-hairline bg-white px-5 py-5 lg:basis-1/2 lg:border-b-0 lg:border-r lg:px-6">
+                    <p className="font-serif text-[14.5px] leading-7 text-ink">
+                      {currentQuestion.passage}
+                    </p>
+                  </article>
+                ) : null}
+                <div
+                  className={`min-w-0 overflow-y-auto ${
+                    currentQuestion.passage
+                      ? "flex-1 lg:basis-1/2"
+                      : "w-full max-w-3xl"
+                  }`}
+                >
                 <p className="mb-3 text-[14px] text-instruction font-medium">
                   {currentQuestion.instruction}
                 </p>
@@ -519,6 +531,7 @@ export default function AssessmentPage() {
                   embedded
                   onSelectOption={handleSelectOption}
                 />
+                </div>
               </div>
             </div>
             <QuestionPalette
